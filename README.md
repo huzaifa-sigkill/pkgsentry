@@ -6,6 +6,8 @@ PkgSentry is a command-line tool that unpacks a package archive (`.whl`, `.tar.g
 
 It has no third-party dependencies and works fully offline.
 
+> 🚀 **New to this? Start with the [Getting Started guide](docs/GETTING_STARTED.md)**: a step-by-step walkthrough for beginners on Linux, macOS and Windows.
+
 ```
 $ pkgsentry scan reqeusts-2.31.0.tar.gz
 Target     : reqeusts-2.31.0.tar.gz
@@ -90,6 +92,7 @@ pkgsentry/
 │   │   └── typosquat.py    # name similarity checks
 │   └── data/               # popular package name lists
 ├── tests/                  # 51 pytest tests
+├── docs/GETTING_STARTED.md  # beginner step-by-step guide
 ├── examples/make_demo_samples.py
 ├── .github/workflows/tests.yml
 ├── pyproject.toml

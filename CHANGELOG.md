@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Scoring with `no-strong-indicators`, `suspicious` and `likely-malicious` verdicts.
 - Text, JSON and Markdown reports; `--fail-on` exit codes for CI.
 - Demo sample generator and a 51-test pytest suite.
+- Beginner guide: `docs/GETTING_STARTED.md`.
 
 ### Changed (during testing, before release)
 - `pty.spawn` and `os.environ` copies no longer score on their own; they only count together with
