@@ -240,7 +240,7 @@ pip install -e ".[dev]"
 pytest -v
 ```
 
-The suite has **51 tests** covering:
+The suite has **51 tests** and passes on Python 3.10, 3.11, 3.12 and 3.13. It covers:
 
 - every rule, including alias resolution and severity changes at install time;
 - the extractor's defences: zip-slip, absolute and drive paths, tar and zip symlinks, archive-bomb and member-count limits, corrupt archives;
