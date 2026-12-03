@@ -1,6 +1,20 @@
-# PkgSentry
+<div align="center">
+
+# 🛡️ PkgSentry
 
 **Scan PyPI and npm packages for supply-chain malware *before* you install them.**
+
+[![tests](https://github.com/huzaifa-sigkill/pkgsentry/actions/workflows/tests.yml/badge.svg)](https://github.com/huzaifa-sigkill/pkgsentry/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[Quick start](#quick-start) · [Getting Started guide](docs/GETTING_STARTED.md) · [How it works](#technical-architecture) · [Rules](#rule-reference) · [Testing](#testing) · [Limitations](#limitations)
+
+<img src="docs/assets/demo-scan.svg" alt="PkgSentry scanning a typosquatted package and a clean package" width="820">
+
+</div>
 
 PkgSentry is a command-line tool that unpacks a package archive (`.whl`, `.tar.gz`, `.tgz`, `.zip`) in a safe way, reads the code without ever running it, and reports the patterns that real supply-chain attacks rely on: install-time hooks, hidden `exec(base64...)` stages, credential harvesting, environment dumps, exfiltration endpoints and typosquatted names.
 
@@ -8,21 +22,15 @@ It has no third-party dependencies and works fully offline.
 
 > 🚀 **New to this? Start with the [Getting Started guide](docs/GETTING_STARTED.md)**: a step-by-step walkthrough for beginners on Linux, macOS and Windows.
 
-```
-$ pkgsentry scan reqeusts-2.31.0.tar.gz
-Target     : reqeusts-2.31.0.tar.gz
-Package    : reqeusts  [pypi]
-Risk score : 38
-Verdict    : LIKELY-MALICIOUS
+## Quick start
 
-Findings:
-  [CRITICAL] PY-OBFUSCATED-EXEC   reqeusts-2.31.0/setup.py:8
-      exec() of decoded/decompressed data (hidden second stage)
-  [HIGH    ] PY-INSTALL-NETWORK   reqeusts-2.31.0/setup.py:9
-      Makes a network call at install time via urllib.request.urlopen()
-  [MEDIUM  ] TYPOSQUAT            (package metadata)
-      Name 'reqeusts' is one or two edits away from popular package 'requests'
-  ...
+```bash
+git clone https://github.com/huzaifa-sigkill/pkgsentry.git && cd pkgsentry
+python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install .
+
+python examples/make_demo_samples.py                   # build harmless practice packages
+pkgsentry scan examples/demo/*                         # see it catch them
 ```
 
 ---
@@ -92,11 +100,15 @@ pkgsentry/
 │   │   └── typosquat.py    # name similarity checks
 │   └── data/               # popular package name lists
 ├── tests/                  # 51 pytest tests
-├── docs/GETTING_STARTED.md  # beginner step-by-step guide
+├── docs/
+│   ├── GETTING_STARTED.md  # beginner step-by-step guide
+│   └── assets/             # README screenshot
 ├── examples/make_demo_samples.py
 ├── .github/workflows/tests.yml
 ├── pyproject.toml
 ├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── SECURITY.md
 └── LICENSE
 ```
 
@@ -267,6 +279,15 @@ That run found two noisy rules (`pty.spawn` in a demo block, `os.environ.copy()`
 - **Do not install the demo packages.** They are built for scanning only.
 - The tool reads untrusted archives, so extraction is hardened (see [Key features](#key-features)), but you should still scan untrusted packages inside a VM or container.
 - If PkgSentry flags a real package on PyPI or npm, report it to the registry (`security@pypi.org`, or "Report malware" on npmjs.com) instead of publishing details first.
+
+## Contributing
+
+Bug reports, false-positive reports and new detection rules are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+To report a security problem in PkgSentry itself, see [SECURITY.md](SECURITY.md).
+
+## Disclaimer
+
+PkgSentry is provided for defensive and educational use. It is a heuristic triage tool and does not guarantee that a package is safe or malicious. Always combine its output with your own review.
 
 ## License
 
